@@ -1,0 +1,131 @@
+Welcome to the account wiki!
+
+Below are the sample request and responses of api's
+
+**1. Account info**
+GET {{{/accounts?userId=ce54252f-ed04-469a-a895-2fcca0c111d8}}}
+
+Response:
+{{{
+{ 
+    "success": true,
+    "data": {
+        "id": "c2515424-5e8a-42cf-a772-212dff4841a2",
+        "user_id": "ce54252f-ed04-469a-a895-2fcca0c111d8",
+        "balance": 31,
+        "created_at": "2020-12-06T20:51:54.575116+05:30",
+        "updated_at": "2020-12-06T21:27:02.084152+05:30"
+    }
+}
+}}}
+
+
+**2. Credit**
+POST {{{/accounts/credit}}}
+
+Request:
+{{{
+{
+    "activity":"credit",
+    "payload":{
+        "userId":"ce54252f-ed04-469a-a895-2fcca0c111d8",
+        "amount":2,
+        "type":"subscription",
+        "priority":5,
+        "expiry":1604688837
+    }
+}
+}}}
+
+Response:
+{{{
+{
+    "success": true,
+    "data": {
+        "id": "7f44c3d3-f80a-40fc-95ea-79634ed4e8d3",
+        "account_id": "c2515424-5e8a-42cf-a772-212dff4841a2",
+        "user_id": "ce54252f-ed04-469a-a895-2fcca0c111d8",
+        "type": "subscription",
+        "credit_amount": 2,
+        "available_amount": 2,
+        "exausted": false,
+        "priority": 5,
+        "expiry": 1604688837,
+        "created_at": "2020-12-06T21:26:38.436966+05:30",
+        "updated_at": "2020-12-06T21:26:38.436966+05:30"
+    }
+}
+}}}
+
+
+**3. Debit**
+POST {{{/accounts/debit}}}
+
+Request:
+{{{
+{
+    "activity":"debit",
+    "payload":{
+        "userId":"ce54252f-ed04-469a-a895-2fcca0c111d8",
+        "amount":14,
+        "credits": 1
+    }
+}
+}}}
+
+Response:
+{{{
+{
+    "success": true,
+    "data": {
+        "id": "dadf3d62-147d-4e4f-b706-b9dab809eb43",
+        "account_id": "c2515424-5e8a-42cf-a772-212dff4841a2",
+        "user_id": "ce54252f-ed04-469a-a895-2fcca0c111d8",
+        "used_credits": 1,
+        "used_credit_ids": [
+            "785e022c-5680-485b-8ee2-0ce779cc4469"
+        ],
+        "amount": 14,
+        "created_at": "2020-12-06T21:27:02.080933+05:30",
+        "updated_at": "2020-12-06T21:27:02.080933+05:30"
+    }
+}
+}}}
+
+**4. Credit Activity**
+GET {{{/accounts/credit_activity?userId=ce54252f-ed04-469a-a895-2fcca0c111d8}}}
+
+Response:
+{{{
+{
+    "success": true,
+    "data": [
+        {
+            "id": "88b3cffb-6aba-472e-ab8a-0940b1b1672b",
+            "account_id": "c2515424-5e8a-42cf-a772-212dff4841a2",
+            "user_id": "",
+            "type": "subscription",
+            "credit_amount": 23,
+            "available_amount": 7,
+            "exausted": false,
+            "priority": 5,
+            "expiry": 1604688837,
+            "created_at": "2020-12-06T21:19:41.244832+05:30",
+            "updated_at": "2020-12-06T21:26:51.231655+05:30"
+        },
+        {
+            "id": "7f44c3d3-f80a-40fc-95ea-79634ed4e8d3",
+            "account_id": "c2515424-5e8a-42cf-a772-212dff4841a2",
+            "user_id": "",
+            "type": "subscription",
+            "credit_amount": 2,
+            "available_amount": 0,
+            "exausted": true,
+            "priority": 5,
+            "expiry": 1604688837,
+            "created_at": "2020-12-06T21:26:38.436966+05:30",
+            "updated_at": "2020-12-06T21:26:51.230139+05:30"
+        }
+    ]
+}
+}}}
